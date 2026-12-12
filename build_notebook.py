@@ -6,10 +6,6 @@ import nbformat as nbf
 def build_notebook() -> None:
     notebook = nbf.v4.new_notebook()
     notebook["cells"] = [
-        nbf.v4.new_markdown_cell(
-            "# Ứng dụng phân tích thống kê CSV\n"
-            "Upload CSV, chọn biến, tính thống kê và vẽ biểu đồ."
-        ),
         nbf.v4.new_code_cell(
             "from dashboard import create_app\n\n"
             "app = create_app()"

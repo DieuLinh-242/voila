@@ -1,24 +1,28 @@
-# CSV Statistics Dashboard
+# Phân tích thống kê CSV
 
-Ứng dụng thống kê CSV xây dựng bằng ipywidgets, Voilà và triển khai trên Render.
-
-Dữ liệu upload chỉ tồn tại trong phiên hiện tại, không được lưu lại.
+Ứng dụng web upload file CSV, xem bảng dữ liệu, tính thống kê mô tả và vẽ biểu đồ.
+Xây dựng bằng ipywidgets, Voilà và pandas; triển khai trên Render.
 
 ## Chạy cục bộ
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 python build_notebook.py
-voila app.ipynb --no-browser --theme=light --Voila.ip=0.0.0.0 --port=10000
+voila app.ipynb
 ```
 
-Trên Windows PowerShell kích hoạt môi trường bằng `.venv\Scripts\Activate.ps1`.
+Trên Windows PowerShell, kích hoạt môi trường bằng `.venv\Scripts\activate`.
 
-Mở http://localhost:10000 và upload `sample_data.csv`.
+## Triển khai trên Render
 
-## Triển khai
+1. Push mã nguồn lên GitHub.
+2. Trên Render chọn **New > Blueprint** và chọn repository.
+3. Apply `render.yaml` và chờ build hoàn tất.
 
-Đẩy repository lên GitHub, sau đó trên Render chọn New > Blueprint, kết nối repository và Apply.
+## Giới hạn
+
+- Tối đa 15 MB, 300.000 dòng, 200 cột mỗi file.
+- Dữ liệu chỉ tồn tại trong phiên làm việc, không được lưu trữ.
+- Không dùng cho dữ liệu cá nhân hoặc dữ liệu mật.
